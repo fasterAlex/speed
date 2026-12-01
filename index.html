@@ -40,6 +40,10 @@
       const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: t.done });
       box.onchange = () => { t.done = box.checked; render(); };
       const label = Object.assign(document.createElement("span"), { textContent: t.text });
+      label.ondblclick = () => {
+        const text = prompt("Edit todo", t.text)?.trim();
+        if (text) { t.text = text; render(); }
+      };
       const del = Object.assign(document.createElement("button"), { textContent: "×", title: "Delete" });
       del.onclick = () => { todos = todos.filter((x) => x !== t); render(); };
       li.append(box, label, del);
