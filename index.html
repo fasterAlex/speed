@@ -47,6 +47,7 @@
     }));
     const left = todos.filter((t) => !t.done).length;
     $("count").textContent = `${left} item${left === 1 ? "" : "s"} left`;
+    $("clear").hidden = left === todos.length;
   }
 
   $("add").onsubmit = (e) => {
